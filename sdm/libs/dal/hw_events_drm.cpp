@@ -41,11 +41,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/prctl.h>
-#include <sys/resource.h>
 #include <sys/types.h>
 #include <utils/constants.h>
 #include <utils/debug.h>
 #include <utils/sys.h>
+#include <utils/utils.h>
 #include <xf86drm.h>
 #include <drm/msm_drm.h>
 #include <display/drm/sde_drm.h>
@@ -506,7 +506,7 @@ void *HWEventsDRM::DisplayEventHandler() {
   char data[kMaxStringLength]{};
 
   prctl(PR_SET_NAME, event_thread_name_.c_str(), 0, 0, 0);
-  setpriority(PRIO_PROCESS, 0, kThreadPriorityUrgent);
+  SetRealTimePriority();
 
   while (!exit_threads_) {
     int error = Sys::poll_(poll_fds_.data(), UINT32(poll_fds_.size()), -1);
