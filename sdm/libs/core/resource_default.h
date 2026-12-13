@@ -131,7 +131,9 @@ class ResourceDefault : public ResourceInterface {
                                          std::map<uint32_t, HWQosData> *default_qos_data) {
     return kErrorNone;
   }
+#ifndef SDM_RESOURCE_INTF_NO_GPU_QUERY
   virtual bool IsGPUHWAvailable() { return true; }
+#endif
 
  private:
   enum PipeOwner {

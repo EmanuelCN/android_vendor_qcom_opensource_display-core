@@ -13,7 +13,12 @@ cc_library_shared {
         "-fno-operator-names",
         "-Wno-unused-parameter",
         "-DLOG_TAG=\"SDM\"",
-    ],
+    ] + select(soong_config_variable("ANDROID", "target_board_platform"), {
+        // The Kalama SDM extension blobs implement the ResourceInterface without
+        // IsGPUHWAvailable().
+        "kalama": ["-DSDM_RESOURCE_INTF_NO_GPU_QUERY"],
+        default: [],
+    }),
     shared_libs: [
         "libdl",
         "libdisplaydebug",

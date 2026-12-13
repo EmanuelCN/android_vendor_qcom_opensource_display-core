@@ -1166,12 +1166,18 @@ bool CompManager::IsActiveDisplay(int32_t display_id) {
 }
 
 bool CompManager::IsGPUHWAvailable() {
+#ifdef SDM_RESOURCE_INTF_NO_GPU_QUERY
+  // The resource extension was built against the ResourceInterface without the GPU query (its
+  // vtable ends at GetDefaultQoSData), so it cannot be asked. Such targets always have a GPU.
+  return true;
+#else
   std::lock_guard<std::recursive_mutex> obj(comp_mgr_mutex_);
   if (resource_intf_) {
     return resource_intf_->IsGPUHWAvailable();
   }
 
   return false;
+#endif
 }
 
 }  // namespace sdm
