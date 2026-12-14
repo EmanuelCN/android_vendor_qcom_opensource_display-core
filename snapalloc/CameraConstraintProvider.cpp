@@ -453,9 +453,12 @@ CamxPlaneType CameraConstraintProvider::GetCamxPlaneType(int plane_type) {
 int CameraConstraintProvider::GetCapabilities(BufferDescriptor desc, CapabilitySet *out) {
   out->ubwc_caps.version = 0;
 
-  // TODO: Evaluate if camera custom formats are used without camera flags
+  // Sony's camera middleware also passes CPU-only RAW10 buffers to CamX.
+  // Use the camera stride for those buffers even without camera usage bits.
   if (desc.usage & vendor_qti_hardware_display_common_BufferUsage::CAMERA_OUTPUT ||
-      desc.usage & vendor_qti_hardware_display_common_BufferUsage::CAMERA_INPUT) {
+      desc.usage & vendor_qti_hardware_display_common_BufferUsage::CAMERA_INPUT ||
+      (desc.format == vendor_qti_hardware_display_common_PixelFormat::RAW10 &&
+       CpuCanAccess(desc.usage))) {
     DLOGD_IF(enable_logs, "CameraConstraintProvider is enabled");
     out->enabled = true;
   } else {
