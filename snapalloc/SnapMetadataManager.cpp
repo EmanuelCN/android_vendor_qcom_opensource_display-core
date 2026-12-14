@@ -304,18 +304,9 @@ Error SnapMetadataManager::CompressionHelper(SnapMetadata *metadata, SnapHandleI
     *static_cast<int64_t *>(out_get) = qti_compression;
     return Error::NONE;
   } else if (out_get != nullptr) {
-    BufferDescriptor out_desc;
-    BufferDescriptor desc = {.format = handle->format(),
-                             .usage = handle->usage(),
-                             .width = handle->aligned_width_in_pixels(),
-                             .height = handle->aligned_height(),
-                             .layerCount = static_cast<int32_t>(handle->layer_count()),
-                             .reservedSize = static_cast<long>(handle->reserved_size())};
-    UBWCPolicy *ubwc_policy = UBWCPolicy::GetInstance();
-    bool ubwc_enable = ubwc_policy->IsUBWCAlloc(desc);
-    int64_t qti_compression = vendor_qti_hardware_display_common_Compression::COMPRESSION_NONE;
-    if (ubwc_enable) {
-      qti_compression = ubwc_policy->GetUBWCScheme(handle->format(), handle->usage());
+    int64_t qti_compression = COMPRESSION_NONE;
+    if (handle->flags() & PRIV_FLAGS_UBWC_ALIGNED) {
+      qti_compression = ubwc_policy_->GetUBWCScheme(handle->format(), handle->usage());
     }
     *static_cast<int64_t *>(out_get) = qti_compression;
     return Error::NONE;
@@ -1365,8 +1356,9 @@ int SnapMetadataManager::GetDRMFormat(vendor_qti_hardware_display_common_PixelFo
                                       vendor_qti_hardware_display_common_BufferUsage usage,
                                       int flags, uint32_t *drm_format,
                                       uint64_t *drm_format_modifier) {
-  vendor_qti_hardware_display_common_Compression qti_compression =
-      ubwc_policy_->GetUBWCScheme(format, usage);
+  auto qti_compression = (flags & PRIV_FLAGS_UBWC_ALIGNED)
+                             ? ubwc_policy_->GetUBWCScheme(format, usage)
+                             : COMPRESSION_NONE;
   SnapFormatUsageDescriptor format_usage_desc = {.format = format,
                                                  .compression_type = qti_compression};
   if (snap_to_drm_format_.find(format_usage_desc) != snap_to_drm_format_.end()) {

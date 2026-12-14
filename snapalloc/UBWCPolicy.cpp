@@ -113,11 +113,9 @@ vendor_qti_hardware_display_common_Compression UBWCPolicy::GetUBWCScheme(
   }
 #endif
 
-  if (usage & vendor_qti_hardware_display_common_BufferUsage::QTI_ALLOC_UBWC ||
-      usage & vendor_qti_hardware_display_common_BufferUsage::QTI_PRIVATE_ALLOC_UBWC_PI) {
-    return QTI_COMPRESSION_UBWC;
-  }
-  return COMPRESSION_NONE;
+  // Callers have already selected UBWC. Client targets and explicit UBWC
+  // formats can use lossless compression without a UBWC usage bit.
+  return QTI_COMPRESSION_UBWC;
 }
 
 uint64_t UBWCPolicy::GetMetaPlaneSize(uint64_t width, uint64_t height, uint32_t block_width,
