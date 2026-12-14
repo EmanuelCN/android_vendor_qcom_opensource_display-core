@@ -51,6 +51,8 @@ using std::vector;
 
 namespace sde_drm {
 
+std::pair<uint32_t, uint32_t> alpha_range_ = {0, UINT16_MAX};
+
 void ParseFormats(const string &line, vector<pair<uint32_t, uint64_t>> *formats) {
   // Match fourcc strings like RA24 or those with modifier like RA24/5/1. The
   // digit after first / is vendor code, the digit after second / is modifier

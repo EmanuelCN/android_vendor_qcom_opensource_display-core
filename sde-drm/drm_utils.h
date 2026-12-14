@@ -56,8 +56,8 @@ void Tokenize(const std::string &str, std::vector<std::string> *tokens, char del
 void AddProperty(drmModeAtomicReqPtr req, uint32_t object_id, uint32_t property_id, uint64_t value,
                  bool cache, std::unordered_map<uint32_t, uint64_t> &prop_val_map);
 
-// common to plane and crtc
-static std::pair<uint32_t, uint32_t> alpha_range_ = {0, UINT16_MAX};
+// Plane discovery supplies the alpha range for both planes and CRTC dim layers.
+extern std::pair<uint32_t, uint32_t> alpha_range_;
 
 }  // namespace sde_drm
 
