@@ -370,18 +370,17 @@ class SnapMetadataManager {
           {{.format = vendor_qti_hardware_display_common_PixelFormat::YCBCR_P010,
             .compression_type = QTI_COMPRESSION_UBWC},
            {.drm_format = DRM_FORMAT_NV12,
-            .drm_modifier =
-                static_cast<int>(DRM_FORMAT_MOD_QCOM_COMPRESSED | DRM_FORMAT_MOD_QCOM_DX)}},
+            .drm_modifier = DRM_FORMAT_MOD_QCOM_COMPRESSED | DRM_FORMAT_MOD_QCOM_DX}},
           {{.format = vendor_qti_hardware_display_common_PixelFormat::TP10,
             .compression_type = QTI_COMPRESSION_UBWC},
            {.drm_format = DRM_FORMAT_NV12,
-            .drm_modifier = static_cast<int>(DRM_FORMAT_MOD_QCOM_COMPRESSED |
-                                             DRM_FORMAT_MOD_QCOM_DX | DRM_FORMAT_MOD_QCOM_TIGHT)}},
+            .drm_modifier = DRM_FORMAT_MOD_QCOM_COMPRESSED |
+                            DRM_FORMAT_MOD_QCOM_DX | DRM_FORMAT_MOD_QCOM_TIGHT}},
           {{.format = vendor_qti_hardware_display_common_PixelFormat::TP10,
             .compression_type = COMPRESSION_NONE},
            {.drm_format = DRM_FORMAT_NV12,
-            .drm_modifier = static_cast<int>(DRM_FORMAT_MOD_QCOM_TILE | DRM_FORMAT_MOD_QCOM_DX |
-                                             DRM_FORMAT_MOD_QCOM_TIGHT)}},
+            .drm_modifier = DRM_FORMAT_MOD_QCOM_TILE |
+                            DRM_FORMAT_MOD_QCOM_DX | DRM_FORMAT_MOD_QCOM_TIGHT}},
           {{.format = vendor_qti_hardware_display_common_PixelFormat::YCBCR_422_SP,
             .compression_type = COMPRESSION_NONE},
            {.drm_format = DRM_FORMAT_NV16, .drm_modifier = 0}},
@@ -401,13 +400,11 @@ class SnapMetadataManager {
           {{.format = vendor_qti_hardware_display_common_PixelFormat::RGBA_8888,
             .compression_type = QTI_COMPRESSION_UBWC_LOSSY_8_TO_5},
            {.drm_format = DRM_FORMAT_ABGR8888,
-            .drm_modifier =
-                static_cast<int>(DRM_FORMAT_MOD_QCOM_COMPRESSED | DRM_FORMAT_MOD_QCOM_LOSSY_8_5)}},
+            .drm_modifier = DRM_FORMAT_MOD_QCOM_COMPRESSED | DRM_FORMAT_MOD_QCOM_LOSSY_8_5}},
           {{.format = vendor_qti_hardware_display_common_PixelFormat::RGBA_8888,
             .compression_type = QTI_COMPRESSION_UBWC_LOSSY_2_TO_1},
            {.drm_format = DRM_FORMAT_ABGR8888,
-            .drm_modifier =
-                static_cast<int>(DRM_FORMAT_MOD_QCOM_COMPRESSED | DRM_FORMAT_MOD_QCOM_LOSSY_2_1)}},
+            .drm_modifier = DRM_FORMAT_MOD_QCOM_COMPRESSED | DRM_FORMAT_MOD_QCOM_LOSSY_2_1}},
 #endif
   };
 
